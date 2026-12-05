@@ -1,9 +1,10 @@
-import { Briefcase, MapPin } from "lucide-react";
-import { experience } from "@/lib/data";
+import { ArrowUpRight, Briefcase, MapPin } from "lucide-react";
+import { duskDigital, experience, links } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Section, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/motion/reveal";
 import { TimelineTrack } from "@/components/timeline-track";
+import { Button } from "@/components/ui/button";
 
 export function Experience() {
   return (
@@ -92,6 +93,26 @@ export function Experience() {
           ))}
         </ol>
       </TimelineTrack>
+
+      {/* Independent practice */}
+      <Reveal className="mt-14 md:mt-20">
+        <div className="lift border-border bg-card shadow-soft rounded-2xl border p-6 md:p-8">
+          <p className="text-primary font-mono text-sm font-medium">{duskDigital.name}</p>
+          <p className="text-muted-foreground mt-1 text-xs">{duskDigital.domain}</p>
+          <p className="text-foreground mt-4 max-w-2xl text-base leading-relaxed md:text-lg">
+            {duskDigital.text}
+          </p>
+          <Button variant="outline" asChild className="group mt-6">
+            <a href={links.duskDigital} target="_blank" rel="noopener noreferrer">
+              Visit {duskDigital.domain}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </Button>
+        </div>
+      </Reveal>
     </Section>
   );
 }

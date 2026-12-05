@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { Suspense } from "react";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
@@ -9,20 +7,23 @@ import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 import { Education } from "@/components/sections/education";
 import { Contact } from "@/components/sections/contact";
+import { OpenToWork } from "@/components/sections/open-to-work";
 import { Footer } from "@/components/sections/footer";
-import { hasLink, links, site } from "@/lib/data";
+import { WhatsAppChat } from "@/components/whatsapp-chat";
+import { hasLink, links, site, whatsappUrl } from "@/lib/data";
 import { getSiteUrl } from "@/lib/utils";
+import { cvExists } from "@/lib/find-project-media";
 
 /**
  * Each section sits in its own <Suspense> boundary. Nothing suspends, but React 19
  * hydrates every boundary as a separate unit and yields between them, so the page
  * never blocks the main thread in one long task (better Total Blocking Time).
  */
-const sections = [About, Experience, Projects, Skills, Education, Contact];
+const sections = [About, Experience, Projects, OpenToWork, Skills, Education, Contact];
 
 export default function Home() {
-  // "Download CV" only appears once public/cv.pdf actually exists (checked at build).
-  const hasCv = existsSync(path.join(process.cwd(), "public", links.cv.replace(/^\//, "")));
+  // "Download CV" buttons only appear once the CV PDF actually exists (checked at build).
+  const hasCv = cvExists(links.cv);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -43,7 +44,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Suspense>
-        <Navbar />
+        <Navbar hasCv={hasCv} />
       </Suspense>
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense>
@@ -58,6 +59,8 @@ export default function Home() {
       <Suspense>
         <Footer />
       </Suspense>
+      {/* WhatsApp chat widget: hidden until links.whatsapp is set in src/lib/data.ts */}
+      {whatsappUrl && <WhatsAppChat />}
     </>
   );
 }

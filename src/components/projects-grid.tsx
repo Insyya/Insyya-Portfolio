@@ -1,15 +1,10 @@
 "use client";
 
-import { createContext, useContext, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useState } from "react";
 import { AnimatePresence, type Variants } from "motion/react";
 import * as m from "motion/react-m";
 import { projectFilters, type ProjectCategory } from "@/lib/data";
 import { cn, EASE } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-
-// "Read more" dialog: loaded on first use to keep Radix Dialog out of the first load.
-const ProjectDetails = dynamic(() => import("@/components/project-details"), { ssr: false });
 
 type Filter = (typeof projectFilters)[number];
 
@@ -31,45 +26,17 @@ const cardVariants: Variants = {
   exit: { opacity: 0, scale: 0.96, transition: { duration: 0.3, ease: EASE } },
 };
 
-const OpenDetailsContext = createContext<(slug: string, trigger: HTMLElement) => void>(() => {});
-
-/** Client island inside each server-rendered card. */
-export function ReadMoreButton({ slug, name }: { slug: string; name: string }) {
-  const openDetails = useContext(OpenDetailsContext);
-  return (
-    <Button
-      size="sm"
-      variant="ghost"
-      onClick={(e) => openDetails(slug, e.currentTarget)}
-      aria-haspopup="dialog"
-      aria-label={`Read more about ${name}`}
-    >
-      Read more
-    </Button>
-  );
-}
-
 /**
  * Filter tabs + animated grid. Cards fade/slide in on scroll (staggered), and animate
  * in and out with AnimatePresence + layout when the filter changes.
  */
 export function ProjectsGrid({ items }: { items: GridItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const [selected, setSelected] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
-  // The "Read more" button that opened the dialog gets focus back when it closes.
-  const readMoreButton = useRef<HTMLElement | null>(null);
 
   const visible = filter === "All" ? items : items.filter((p) => p.categories.includes(filter));
 
-  const openDetails = (slug: string, trigger: HTMLElement) => {
-    readMoreButton.current = trigger;
-    setSelected(slug);
-    setOpen(true);
-  };
-
   return (
-    <OpenDetailsContext.Provider value={openDetails}>
+    <>
       {/* Filter tabs with an animated active pill */}
       <div
         role="group"
@@ -126,15 +93,6 @@ export function ProjectsGrid({ items }: { items: GridItem[] }) {
           ))}
         </AnimatePresence>
       </ul>
-
-      {selected && (
-        <ProjectDetails
-          slug={selected}
-          open={open}
-          onOpenChange={setOpen}
-          returnFocusTo={readMoreButton}
-        />
-      )}
-    </OpenDetailsContext.Provider>
+    </>
   );
 }

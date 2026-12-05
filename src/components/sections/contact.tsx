@@ -1,6 +1,6 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { FaLinkedinIn } from "react-icons/fa6";
-import { contact, hasLink, links, site } from "@/lib/data";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { contact, hasLink, links, whatsappDisplay, whatsappUrl } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Section, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -8,9 +8,9 @@ import { LazyContactForm } from "@/components/lazy-contact-form";
 
 const contactItems = [
   { label: "Email", value: links.email, href: `mailto:${links.email}`, Icon: Mail },
+  { label: "WhatsApp", value: whatsappDisplay, href: whatsappUrl, Icon: FaWhatsapp },
   { label: "LinkedIn", value: "insyya-nadir", href: links.linkedin, Icon: FaLinkedinIn },
-  { label: "Location", value: `${site.location} · ${site.locationNote}`, Icon: MapPin },
-].filter((item) => item.label === "Location" || hasLink(item.value));
+].filter((item) => hasLink(item.value) && hasLink(item.href));
 
 const itemClass =
   "group flex min-h-16 items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft";

@@ -39,10 +39,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfdfe" },
-    { media: "(prefers-color-scheme: dark)", color: "#141418" },
-  ],
+  // The site opens in dark mode by default, so the browser bar matches it.
+  themeColor: "#141418",
   width: "device-width",
   initialScale: 1,
 };

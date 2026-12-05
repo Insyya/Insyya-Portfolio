@@ -5,9 +5,9 @@ import dynamic from "next/dynamic";
 import { useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import { Menu } from "lucide-react";
-import { navLinks, site } from "@/lib/data";
-import { cn, EASE } from "@/lib/utils";
+import { Download, Menu } from "lucide-react";
+import { links, navLinks, site } from "@/lib/data";
+import { cn } from "@/lib/utils";
 import { useScrollTo } from "@/lib/use-scroll-to";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -18,16 +18,24 @@ const MobileMenu = dynamic(() => import("@/components/mobile-menu"), { ssr: fals
 function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    els.forEach((el) => observer.observe(el!));
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    // Active = the last nav section whose top has passed the middle of the screen. Worked
+    // out from positions (not just which section crossed the middle), so it stays right
+    // after a jump and while unlisted blocks (e.g. the availability banner) are in view.
+    const update = () => {
+      const middle = window.innerHeight * 0.5;
+      let current: string | null = null;
+      for (const el of els) if (el.getBoundingClientRect().top <= middle) current = el.id;
+      setActive(current);
+    };
+    const observer = new IntersectionObserver(update, {
+      rootMargin: "-45% 0px -50% 0px",
+      threshold: [0, 1],
+    });
+    els.forEach((el) => observer.observe(el));
+    update();
     return () => observer.disconnect();
   }, [ids]);
   return active;
@@ -35,11 +43,10 @@ function useActiveSection(ids: readonly string[]) {
 
 const ids = navLinks.map((l) => l.id);
 
-export function Navbar() {
+export function Navbar({ hasCv = false }: { hasCv?: boolean }) {
   const scrollTo = useScrollTo();
   const active = useActiveSection(ids);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -47,23 +54,22 @@ export function Navbar() {
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, restDelta: 0.001 });
 
-  // Keep the navbar visible while a nav click is scrolling the page.
-  const keepVisibleUntil = useRef(0);
+  // The header stays fixed at the top; it only gains a background once scrolled.
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 12);
-    if (Date.now() < keepVisibleUntil.current || y < 480) return setHidden(false);
-    // Hide on scroll down, reveal on scroll up.
-    if (y > prev + 2) setHidden(true);
-    else if (y < prev - 2) setHidden(false);
-  });
+  // Arriving with a hash (e.g. "All projects" on a project page → /#projects): scroll
+  // there once the page has settled, since off-screen sections only have estimated
+  // heights until rendered (content-visibility), which makes the browser's jump inexact.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || !document.getElementById(id)) return;
+    const timer = window.setTimeout(() => scrollTo(id), 150);
+    return () => window.clearTimeout(timer);
+  }, [scrollTo]);
 
   const pending = useRef<string | null>(null);
 
   const go = (id: string) => {
-    keepVisibleUntil.current = Date.now() + 1800;
-    setHidden(false);
     if (open) {
       // Scroll once the sheet has finished closing (scroll lock released).
       pending.current = id === "home" ? "top" : id;
@@ -83,18 +89,13 @@ export function Navbar() {
       </a>
 
       {/* Load-in is CSS (.hero-in) so the bar is visible before hydration. */}
-      <m.header
-        initial={false}
-        animate={{ y: hidden ? "-100%" : 0 }}
-        transition={{ duration: 0.45, ease: EASE }}
-        className="hero-in fixed inset-x-0 top-0 z-50"
-      >
+      <header className="hero-in fixed inset-x-0 top-0 z-50">
         <div className="relative">
           {/* Background + thin blur fade in with opacity once the page is scrolled. */}
           <div
             aria-hidden="true"
             className={cn(
-              "border-border/70 bg-background/75 shadow-soft absolute inset-0 border-b backdrop-blur-md transition-opacity duration-500 ease-[var(--ease-smooth)]",
+              "border-border/70 bg-background shadow-soft absolute inset-0 border-b transition-opacity duration-500 ease-[var(--ease-smooth)]",
               scrolled ? "opacity-100" : "opacity-0",
             )}
           />
@@ -158,6 +159,19 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-1">
+              {hasCv && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  asChild
+                  className="mr-1 hidden px-4 sm:inline-flex"
+                >
+                  <a href={links.cv} download aria-label="Download CV (PDF)">
+                    <Download aria-hidden="true" />
+                    CV
+                  </a>
+                </Button>
+              )}
               <ThemeToggle />
               <Button
                 variant="ghost"
@@ -182,6 +196,7 @@ export function Navbar() {
                   onNavigate={go}
                   keepFocus={() => pending.current !== null}
                   returnFocusTo={menuButtonRef}
+                  hasCv={hasCv}
                   onExitComplete={() => {
                     if (pending.current) {
                       scrollTo(pending.current);
@@ -199,7 +214,7 @@ export function Navbar() {
           className="bg-primary/60 absolute inset-x-0 bottom-0 h-px origin-left"
           style={{ scaleX: progress }}
         />
-      </m.header>
+      </header>
     </>
   );
 }

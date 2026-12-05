@@ -3,8 +3,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { X } from "lucide-react";
-import { navLinks } from "@/lib/data";
+import { Download, X } from "lucide-react";
+import { links, navLinks } from "@/lib/data";
 import { cn, EASE } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/social-links";
@@ -22,7 +22,10 @@ export default function MobileMenu({
   onExitComplete,
   keepFocus,
   returnFocusTo,
+  hasCv = false,
 }: {
+  /** Show the "Download CV" button (only when the PDF exists). */
+  hasCv?: boolean;
   /** The menu button, which gets focus back when the menu closes. */
   returnFocusTo: React.RefObject<HTMLButtonElement | null>;
   open: boolean;
@@ -98,8 +101,16 @@ export default function MobileMenu({
                     </m.li>
                   ))}
                 </ul>
-                <div className="border-border mt-4 border-t pt-4">
+                <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
                   <SocialLinks />
+                  {hasCv && (
+                    <Button size="sm" asChild>
+                      <a href={links.cv} download>
+                        <Download aria-hidden="true" />
+                        Download CV
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </m.div>
             </Dialog.Content>

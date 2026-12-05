@@ -1,6 +1,6 @@
 # Insyya Nadir — Portfolio
 
-A personal portfolio for **Insyya Nadir**, Full-Stack (React/Next.js) Developer & AI/LLM Engineer.
+A personal portfolio for **Insyya Nadir**, Software Engineer (Frontend & AI).
 It uses a white-toned, minimal design with gentle ease-out animations.
 
 **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion
@@ -32,14 +32,11 @@ All links live in **one `links` object at the top of [`src/lib/data.ts`](src/lib
 Anything set to `""` is a placeholder (marked `// TODO`), and its button or icon stays **hidden on
 the live site** until you fill it in.
 
-| What                | Where                                                                  | Until then                          |
-| ------------------- | ---------------------------------------------------------------------- | ----------------------------------- |
-| GitHub profile      | `links.github`                                                         | GitHub icon hidden                  |
-| Repo links          | `links.projects.resumeGenieRepo`, `whispriaRepo`, `studentManagerRepo` | "GitHub" buttons hidden             |
-| FractureVision demo | `links.projects.fractureVision`                                        | Disabled "Coming Soon" button       |
-| Formspree endpoint  | `links.formspree` or env `NEXT_PUBLIC_FORMSPREE_ENDPOINT`              | Form opens the visitor's email app  |
-| CV                  | add `public/cv.pdf`                                                    | "Download CV" button hidden         |
-| Project screenshots | add `public/projects/<slug>.png` (see below)                           | Soft gradient placeholder with name |
+| What                | Where                                                                                   | Until then                          |
+| ------------------- | --------------------------------------------------------------------------------------- | ----------------------------------- |
+| Repo links          | `links.projects.resumeGenieRepo`, `whispriaRepo`, `studentManagerRepo`, `jobPortalRepo` | "GitHub" buttons hidden             |
+| FractureVision demo | `links.projects.fractureVision`                                                         | Disabled "Coming Soon" button       |
+| Project screenshots | add `public/projects/<slug>.png` (see below)                                            | Soft gradient placeholder with name |
 
 ### Project screenshots and video
 
@@ -55,6 +52,8 @@ Each card has a 16:9 media area. Drop a file named after the project's `slug` in
 | Whispria         | `whispria.png`                              |
 | Evolutionary NAS | `evolutionary-nas.png`                      |
 | Student Manager  | `student-manager.png`                       |
+| CrewApex         | `crewapex.png`                              |
+| Job Portal       | `job-portal.png`                            |
 
 `.jpg`, `.jpeg` and `.webp` also work. Videos autoplay muted and looped while on screen, and they
 don't autoplay for visitors who prefer reduced motion. If a file fails to load, the card falls back
@@ -64,7 +63,8 @@ to the placeholder. Use 1600×900 (16:9) images. **Rebuild or redeploy after add
 
 Everything else is in `src/lib/data.ts` too: hero, about and stats, experience (set `compact`
 for one-line roles), projects (`categories` drive the filter tabs; `highlights` holds at most 3
-card bullets, with full text in `description`/`details` for "Read more"), skills, education,
+card bullets, with full text in `description`/`details` on the project page). "How I work", the availability
+banner and the Dusk Digital Diaries card are also in `data.ts`, skills, education,
 certifications and contact. Skill icons are mapped by name in `src/components/sections/skills.tsx`.
 
 Theme colours are CSS variables at the top of `src/app/globals.css` (`--primary` is the single
@@ -76,7 +76,8 @@ indigo accent).
 src/
 ├── app/
 │   ├── layout.tsx            # fonts, Metadata API (SEO + Open Graph), providers
-│   ├── page.tsx              # single page, JSON-LD, detects public/cv.pdf
+│   ├── page.tsx              # single page, JSON-LD, detects the CV in public/
+│   ├── projects/[slug]/page.tsx  # one page per project (built at build time)
 │   ├── globals.css           # theme tokens, hero keyframes, .lift hover, Lenis CSS
 │   ├── icon.svg · apple-icon.tsx · opengraph-image.tsx · sitemap.ts · robots.ts
 ├── components/
@@ -88,8 +89,8 @@ src/
 │   ├── projects-grid.tsx     # filter tabs + animated grid (client)
 │   ├── project-card.tsx      # project card (server-rendered)
 │   ├── project-media.tsx     # 16:9 image / GIF / MP4 / placeholder
-│   ├── project-details.tsx   # "Read more" dialog (lazy-loaded)
 │   ├── project-parts.tsx     # badges, labels, action buttons, tags
+│   ├── page-header.tsx       # top bar on project pages
 │   ├── timeline-track.tsx    # scroll-drawn experience line
 │   ├── mobile-menu.tsx       # mobile nav sheet (lazy-loaded)
 │   ├── contact-form.tsx · lazy-contact-form.tsx

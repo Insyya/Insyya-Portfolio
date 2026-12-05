@@ -56,11 +56,14 @@ export function ProjectMedia({
   name,
   media,
   sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+  priority = false,
   children,
 }: {
   name: string;
   media: ProjectMediaFile | null;
   sizes?: string;
+  /** Load immediately (use for the main image above the fold). */
+  priority?: boolean;
   children?: React.ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
@@ -76,6 +79,7 @@ export function ProjectMedia({
           alt={`Screenshot of ${name}`}
           fill
           sizes={sizes}
+          priority={priority}
           unoptimized={media.type === "gif"}
           onError={() => setFailed(true)}
           className={cn("object-cover object-top", zoom)}

@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { hasLink, links } from "@/lib/data";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { hasLink, links, whatsappUrl } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 /** Social icons. Links still set to a placeholder (empty) in `links` are hidden. */
@@ -12,6 +12,7 @@ export const socialItems = [
     Icon: Mail,
     external: false,
   },
+  { label: "WhatsApp", href: whatsappUrl, Icon: FaWhatsapp, external: true },
   { label: "GitHub", href: links.github, Icon: FaGithub, external: true },
 ].filter((item) => hasLink(item.href));
 

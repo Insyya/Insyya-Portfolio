@@ -1,7 +1,8 @@
-import { Info } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Info } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { ProjectMedia, type ProjectMediaFile } from "@/components/project-media";
-import { ReadMoreButton } from "@/components/projects-grid";
+import { Button } from "@/components/ui/button";
 import {
   KindLabel,
   ProjectActionButton,
@@ -13,7 +14,7 @@ import {
 /**
  * Project card. A server component: its HTML is rendered at build time and handed to
  * the (client) grid as ready-made children, so the browser doesn't re-render it.
- * Only the media and the "Read more" button are client islands.
+ * "Read more" opens the project's own page (/projects/<slug>).
  */
 export function ProjectCard({
   project,
@@ -37,12 +38,17 @@ export function ProjectCard({
       <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
         <KindLabel kind={project.kind} />
         <h3 className="mt-2.5 text-lg leading-snug font-semibold tracking-tight text-balance">
-          {project.name}
+          <Link
+            href={`/projects/${project.slug}`}
+            className="hover:text-primary transition-colors duration-300"
+          >
+            {project.name}
+          </Link>
         </h3>
         <p className="text-foreground/75 mt-1 text-sm">{project.subtitle}</p>
         {project.meta && <p className="text-muted-foreground mt-1 text-xs">{project.meta}</p>}
 
-        {/* At most 3 short bullets; full details live in the "Read more" dialog. */}
+        {/* At most 3 short bullets; full details live on the project page. */}
         <ul className="mt-4 space-y-2">
           {project.highlights.slice(0, 3).map((point) => (
             <li key={point} className="text-muted-foreground flex gap-2.5 text-sm leading-relaxed">
@@ -70,7 +76,15 @@ export function ProjectCard({
           {actions.map((action) => (
             <ProjectActionButton key={action.label} action={action} projectName={project.name} />
           ))}
-          <ReadMoreButton slug={project.slug} name={project.name} />
+          <Button size="sm" variant="ghost" asChild className="group/more">
+            <Link href={`/projects/${project.slug}`} aria-label={`Read more about ${project.name}`}>
+              Read more
+              <ArrowRight
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-[var(--ease-smooth)] group-hover/more:translate-x-0.5"
+              />
+            </Link>
+          </Button>
         </div>
       </div>
     </article>

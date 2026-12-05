@@ -1,11 +1,13 @@
 "use client";
 
 import { Fragment, useRef } from "react";
+import Image from "next/image";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
-import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import { hero, links, site } from "@/lib/data";
 import { useScrollTo } from "@/lib/use-scroll-to";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/social-links";
 
@@ -48,84 +50,107 @@ export function Hero({ hasCv }: { hasCv: boolean }) {
 
       <m.div
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="mx-auto w-full max-w-6xl px-5 sm:px-8"
+        className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14"
       >
-        <p
-          style={delay(0.05)}
-          className="hero-in border-border bg-card/80 text-muted-foreground shadow-soft mb-8 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs"
-        >
-          <MapPin className="size-3.5" aria-hidden="true" />
-          {site.location} · {site.locationNote}
-        </p>
-
-        <h1 id="home-title" className="max-w-4xl">
-          <span
-            style={delay(0.1)}
-            className="hero-in text-foreground mb-4 block text-lg font-semibold tracking-tight sm:text-xl"
-          >
-            {hero.name}
-          </span>
-          <span className="sr-only">: {hero.headline}</span>
-          {/* Word-by-word masked reveal (visual only; text above is for screen readers) */}
-          <span
-            aria-hidden="true"
-            className="text-foreground block text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
-          >
-            {words.map((word, i) => (
-              // The space sits *between* the word boxes; inside an inline-block it would collapse.
-              <Fragment key={`${word}-${i}`}>
-                <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                  <span className="hero-mask inline-block" style={delay(0.18 + i * 0.04)}>
-                    {word}
-                  </span>
-                </span>
-                {i < words.length - 1 && " "}
-              </Fragment>
-            ))}
-          </span>
-        </h1>
-
-        <p
-          style={delay(0.55)}
-          className="hero-in text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
-        >
-          {hero.subheading}
-        </p>
-
-        <div style={delay(0.62)} className="hero-in mt-10 flex flex-wrap items-center gap-3">
-          <Button size="lg" onClick={() => scrollTo("projects")} className="group">
-            View Projects
-            <ArrowRight
+        <div className="min-w-0">
+          <h1 id="home-title" className="max-w-4xl">
+            <span
+              style={delay(0.1)}
+              className="hero-in text-foreground mb-4 block text-lg font-semibold tracking-tight sm:text-xl"
+            >
+              {hero.name}
+            </span>
+            <span className="sr-only">: {hero.headline}</span>
+            {/* Word-by-word masked reveal (visual only; text above is for screen readers) */}
+            <span
               aria-hidden="true"
-              className="transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:translate-x-0.5"
-            />
-          </Button>
-          {hasCv && (
-            <Button size="lg" variant="outline" asChild>
-              <a href={links.cv} download>
-                <Download aria-hidden="true" />
-                Download CV
-              </a>
+              className="text-foreground block text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            >
+              {words.map((word, i) => (
+                // The space sits *between* the word boxes; inside an inline-block it would collapse.
+                <Fragment key={`${word}-${i}`}>
+                  <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                    <span
+                      className={cn(
+                        "hero-mask inline-block",
+                        // The one highlighted word, in the accent colour.
+                        word.replace(/[^\p{L}\p{N}]/gu, "") === hero.highlight && "text-primary",
+                      )}
+                      style={delay(0.18 + i * 0.04)}
+                    >
+                      {word}
+                    </span>
+                  </span>
+                  {i < words.length - 1 && " "}
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+
+          <p
+            style={delay(0.55)}
+            className="hero-in text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
+          >
+            {hero.subheading}
+          </p>
+
+          <div style={delay(0.62)} className="hero-in mt-10 flex flex-wrap items-center gap-3">
+            <Button size="lg" onClick={() => scrollTo("projects")} className="group">
+              View Projects
+              <ArrowRight
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:translate-x-0.5"
+              />
             </Button>
-          )}
-          <Button size="lg" variant="ghost" onClick={() => scrollTo("contact")}>
-            Contact Me
-          </Button>
+            {hasCv && (
+              <Button size="lg" variant="outline" asChild>
+                <a href={links.cv} download>
+                  <Download aria-hidden="true" />
+                  Download CV
+                </a>
+              </Button>
+            )}
+            <Button size="lg" variant="ghost" onClick={() => scrollTo("contact")}>
+              Contact Me
+            </Button>
+          </div>
+
+          <p
+            style={delay(0.68)}
+            className="hero-in text-muted-foreground mt-6 flex items-start gap-2.5 text-sm"
+          >
+            <span className="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex size-full rounded-full bg-emerald-400/60 motion-safe:animate-ping motion-safe:[animation-duration:2.4s]" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
+            {hero.currently}
+          </p>
+
+          <div style={delay(0.74)} className="hero-in mt-8">
+            <SocialLinks />
+          </div>
         </div>
 
-        <p
-          style={delay(0.68)}
-          className="hero-in text-muted-foreground mt-6 flex items-start gap-2.5 text-sm"
+        {/* Portrait: small circle above the text on mobile, large beside it on desktop */}
+        <div
+          style={delay(0.3)}
+          className="hero-in relative order-first justify-self-start lg:order-none lg:justify-self-end"
         >
-          <span className="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
-            <span className="absolute inline-flex size-full rounded-full bg-emerald-400/60 motion-safe:animate-ping motion-safe:[animation-duration:2.4s]" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-          </span>
-          {hero.currently}
-        </p>
-
-        <div style={delay(0.74)} className="hero-in mt-8">
-          <SocialLinks />
+          <div
+            aria-hidden="true"
+            className="from-primary/25 via-primary/5 absolute -inset-3 rounded-full bg-gradient-to-br to-transparent blur-2xl lg:-inset-6"
+          />
+          <div className="border-border bg-card shadow-soft relative rounded-full border p-1.5 lg:p-2">
+            <Image
+              src="/avatar.png"
+              alt={`Portrait of ${site.name}`}
+              width={420}
+              height={420}
+              priority
+              sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 112px"
+              className="size-28 rounded-full object-cover sm:size-32 lg:size-80 xl:size-[380px]"
+            />
+          </div>
         </div>
       </m.div>
 

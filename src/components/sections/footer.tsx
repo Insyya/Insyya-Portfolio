@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { footer, site } from "@/lib/data";
+import { duskDigital, footer, links, site } from "@/lib/data";
 import { useScrollTo } from "@/lib/use-scroll-to";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,19 @@ export function Footer() {
           <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-lg font-mono text-xs font-semibold">
             {site.initials}
           </span>
-          <p className="text-muted-foreground text-center text-sm md:text-left">{footer.text}</p>
+          <div className="text-muted-foreground text-sm">
+            <p>{footer.text}</p>
+            <p className="mt-0.5">
+              <a
+                href={links.duskDigital}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary inline-flex min-h-6 items-center underline-offset-4 transition-colors duration-300 hover:underline"
+              >
+                {duskDigital.name} ({duskDigital.domain})
+              </a>
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-4">
