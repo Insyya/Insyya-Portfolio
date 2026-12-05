@@ -8,7 +8,7 @@ import * as z from "zod/mini";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { CheckCircle2, Loader2, Send, TriangleAlert } from "lucide-react";
-import { hasLink, links } from "@/lib/data";
+import { hasLink, links, whatsappDisplay, whatsappUrl } from "@/lib/data";
 import { EASE } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -131,15 +131,30 @@ export default function ContactForm() {
       />
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-muted-foreground text-xs">
-          Or email me directly at{" "}
-          <a
-            href={`mailto:${links.email}`}
-            className="text-primary underline-offset-4 hover:underline"
-          >
-            {links.email}
-          </a>
-        </p>
+        <div className="text-muted-foreground space-y-1.5 text-xs">
+          <p>
+            Or email me directly at{" "}
+            <a
+              href={`mailto:${links.email}`}
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              {links.email}
+            </a>
+          </p>
+          {whatsappUrl && (
+            <p>
+              Or WhatsApp me at{" "}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {whatsappDisplay}
+              </a>
+            </p>
+          )}
+        </div>
         <Button type="submit" size="lg" disabled={isSubmitting} className="group">
           {isSubmitting ? (
             <Loader2 className="animate-spin" aria-hidden="true" />

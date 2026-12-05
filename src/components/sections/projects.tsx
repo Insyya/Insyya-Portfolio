@@ -14,7 +14,7 @@ export function Projects() {
 
   return (
     <Section id="projects">
-      <SectionHeading id="projects" index="03" eyebrow="Projects" title="Selected work" />
+      <SectionHeading id="projects" index="03" eyebrow="Projects" title="Things I've built" />
       <ProjectsGrid items={items} />
     </Section>
   );

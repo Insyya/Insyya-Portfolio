@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   BrainCircuit,
   Gauge,
@@ -8,7 +7,7 @@ import {
   TestTubeDiagonal,
   type LucideIcon,
 } from "lucide-react";
-import { about, howIWork, site, type HowIWorkIcon } from "@/lib/data";
+import { about, howIWork, type HowIWorkIcon } from "@/lib/data";
 import { Section, SectionHeading } from "@/components/section";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 
@@ -28,18 +27,8 @@ export function About() {
         id="about"
         index="01"
         eyebrow="About"
-        title="Frontend craft, full-stack development and applied AI"
+        title="Building for the web, growing into AI"
       />
-
-      <div className="mb-10 flex justify-center">
-        <Image
-          src="/avatar.png"
-          alt={`${site.name} avatar`}
-          width={200}
-          height={200}
-          className="shadow-soft border-border/60 rounded-full border"
-        />
-      </div>
 
       <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
         <div className="text-muted-foreground space-y-5 text-base leading-relaxed md:text-lg">

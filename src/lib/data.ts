@@ -103,7 +103,7 @@ export const hero = {
   headline: "I build fast, reliable web apps — and make them smarter with AI.",
   /** One word of the headline shown in the accent colour (must match a word exactly). */
   highlight: "smarter",
-  subheading: "Software Engineer | Frontend & AI · MS in Artificial Intelligence at NUST",
+  subheading: "Software Engineer | Frontend & AI",
   currently: "Currently: React / Next.js Developer at Tecizeverything · Building FractureVision",
 };
 
