@@ -183,18 +183,8 @@ export type Experience = {
   compact?: string;
 };
 
+/** Order here = order on the page. */
 export const experience: Experience[] = [
-  {
-    role: "AI / LLM / SLM Engineer Intern",
-    company: "CarbonRepro",
-    location: "Houston, Texas (Remote)",
-    period: "Sep 2026 – Nov 2026",
-    status: "Completed",
-    points: [
-      "Contributed to AI/ML workflows involving LLMs, agents, and intelligent automation systems.",
-      "Gained practical experience in AI model integration and deployment pipelines.",
-    ],
-  },
   {
     role: "React / Next.js Developer",
     company: "Tecizeverything Inc.",
@@ -206,6 +196,17 @@ export const experience: Experience[] = [
       "Integrate APIs and manage application state in large-scale applications.",
       "Implement performance optimization techniques and scalable software architecture.",
       "Frontend work on B4iGO, Serveus AI and CrewApex (see Projects).",
+    ],
+  },
+  {
+    role: "AI / LLM / SLM Engineer Intern",
+    company: "CarbonRepro",
+    location: "Houston, Texas (Remote)",
+    period: "Sep 2026 – Nov 2026",
+    status: "Completed",
+    points: [
+      "Contributed to AI/ML workflows involving LLMs, agents, and intelligent automation systems.",
+      "Gained practical experience in AI model integration and deployment pipelines.",
     ],
   },
   {
