@@ -33,7 +33,7 @@ export const links = {
     whispriaRepo: "", // TODO: Whispria GitHub repository URL
     studentManager: "https://student-manager-mini-app.vercel.app/",
     studentManagerRepo: "", // TODO: Student Manager GitHub repository URL
-    fractureVision: "", // TODO: FractureVision live demo URL (shows "Coming Soon" until set)
+    fractureVision: "https://fracturevision-v1.streamlit.app/",
     nasNotebook:
       "https://colab.research.google.com/drive/1fRXfGwwvoNaLQwpPzPpmbishA8s0hrpj?usp=sharing",
   },
@@ -305,14 +305,7 @@ export const projects: Project[] = [
       "An AI-assisted tool that helps doctors find fractures and other abnormalities in children's wrist X-rays. It uses a small, fast object-detection model (YOLOv8n, compared with YOLO11n) trained on the public GRAZPEDWRI-DX dataset of 20,327 X-rays from 6,091 patients. Images are split by patient, so the model is always tested on children it has never seen, which gives honest results. The project also tests whether a simple contrast adjustment improves detection. The trained model is exported to ONNX and runs inside a Streamlit web app on an ordinary laptop without a GPU: upload an X-ray, and within a second the app draws labelled boxes around suspected fractures, each with a confidence score.",
     note: "Research and teaching prototype, not a certified medical device. Meant as a second pair of eyes for clinicians, never a replacement for a radiologist.",
     tags: ["Python", "YOLOv8", "YOLO11", "Ultralytics", "Computer Vision", "ONNX", "Streamlit"],
-    actions: [
-      {
-        label: "Live Demo",
-        href: links.projects.fractureVision,
-        icon: "external",
-        fallbackLabel: "Coming Soon",
-      },
-    ],
+    actions: [{ label: "Live Demo", href: links.projects.fractureVision, icon: "external" }],
   },
   {
     slug: "serveus",

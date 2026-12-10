@@ -35,7 +35,6 @@ the live site** until you fill it in.
 | What                | Where                                                                                   | Until then                          |
 | ------------------- | --------------------------------------------------------------------------------------- | ----------------------------------- |
 | Repo links          | `links.projects.resumeGenieRepo`, `whispriaRepo`, `studentManagerRepo`, `jobPortalRepo` | "GitHub" buttons hidden             |
-| FractureVision demo | `links.projects.fractureVision`                                                         | Disabled "Coming Soon" button       |
 | Project screenshots | add `public/projects/<slug>.png` (see below)                                            | Soft gradient placeholder with name |
 
 ### Project screenshots and video
